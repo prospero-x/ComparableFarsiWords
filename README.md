@@ -11,14 +11,49 @@ python -m example.example
 ## Explanation
 
 ### The Problem
-If I start an interactive python shell in my terminal, I can print out the Unicode value for every character in the Farsi alphabet. Note: this was done using macOS 10.12.6, using the "Persian - Standard" Keyboard, and Python 3.6.
+Running the following python code (Python 3.6) illustrates that certain characters of the Farsi alphabet have UTF-8 code points which are out of order:
 
-```diff
-  line 1
-- line 2
-  line 3
+```python
+farsi_alphabet = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'
+for character in farsi_alphabet:
+	print(f'{character}: {ord(character)}')
 ```
-As you can see, using Mac's "Persian Standard" Keyboard, when I iterate over Farsi alphabet in order, I get out-of-order Unicode values. So, what's going on?
+Output:
+```diff
+ا: 1575
+ب: 1576
+-پ: 1662
+ت: 1578
+ث: 1579
+ج: 1580
+-چ: 1670
+ح: 1581
+خ: 1582
+د: 1583
+ذ: 1584
+ر: 1585
+ز: 1586
+-ژ: 1688
+س: 1587
+ش: 1588
+ص: 1589
+ض: 1590
+ط: 1591
+ظ: 1592
+ع: 1593
+غ: 1594
+ف: 1601
+ق: 1602
+ک: 1705
+-گ: 1711
+ل: 1604
+م: 1605
+ن: 1606
+و: 1608
+ه: 1607
+ی: 1740
+```
+So, what's going on?
 
 ### Background
 The Farsi alphabet has 32 characters, 26 of which are shared with the Arabic alphabet. Due to this overlap, there is no Unicode Block dedicated to Farsi characters. Instead, when a Farsi keyboard is used on a computer, the OS binds the keys of the keyboard to the Arabic Unicode Block `U+0600 - U+06FF`, which contains characters used in Arabic, Pashto, Farsi, and Urdu.
