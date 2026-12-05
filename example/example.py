@@ -8,12 +8,12 @@ if __name__ == '__main__':
 	# Therefore, Unicode incorrectly places 'پ' AFTER 'ق'.
 	#
 	# Therefore, relying on Unicode to compare the words 'پارچ', ("parch", the
-	# Farsi word for "jar") and'قارچ' ("gharch", the Farsi word for "mushroom")
+	# Farsi word for "cloth") and'قارچ' ("gharch", the Farsi word for "mushroom")
 	# will produce the incorrect result that parch comes after gharch.
 	#
 	# Only by using this library can a correct result be attained.
 
-	word1 = 'پارچ'  # "parch", the Farsi word for "jar"
+	word1 = 'پارچ'  # "parch", the Farsi word for "cloth"
 	word2 = 'قارچ'  # "gharch", the Farsi word
 
 	try:
