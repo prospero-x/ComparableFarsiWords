@@ -1,11 +1,12 @@
 # Comparable Farsi Words
-Use this code to compute the lexicographic order of a list of Farsi words.
+Use this library to lexicographically sort Farsi words.
 
-## Runnning the Tests
-To run the tests, execute `$ pytest` from the project root.
+## Example usage is in `example/example.py`
 
-## Developer
-You should regularly execute `flake8` from the root of this project. Specific flake rules to ignore are specified in `setup.cfg`
+From the project root, run:
+```bash
+python -m example.example
+```
 
 ## Explanation
 
@@ -84,3 +85,13 @@ This explains the sporadic assignments of Unicode Values to Farsi characters. Wh
 
 Therefore, Unicode values of Farsi Characters cannot be relied on to establish
 order between the characters. Hence why I made this project.
+
+## Developer
+#### Format standardizer:
+```bash
+python -m pip install flake8
+```
+You should regularly execute `flake8` from the root of this project. Specific flake rules to ignore are specified in `setup.cfg`
+
+#### Runnning the Tests
+To run the tests, execute `$ pytest` from the project root.
