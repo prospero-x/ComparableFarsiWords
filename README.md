@@ -12,48 +12,11 @@ python -m example.example
 
 ### The Problem
 If I start an interactive python shell in my terminal, I can print out the Unicode value for every character in the Farsi alphabet. Note: this was done using macOS 10.12.6, using the "Persian - Standard" Keyboard, and Python 3.6.
-```
-MacBook-Pro-4:Farsi xerxes$ python
-Python 3.6.8 (v3.6.8:3c6b436a57, Dec 24 2018, 02:04:31)
-[GCC 4.2.1 Compatible Apple LLVM 6.0 (clang-600.0.57)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> farsi_alphabet = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'
->>> for character in farsi_alphabet:
-...     print("%s\t%d" %(hex(ord(character)), ord(character)))
-...
-0x627	1575
-0x628	1576
-0x67e	1662
-0x62a	1578
-0x62b	1579
-0x62c	1580
-0x686	1670
-0x62d	1581
-0x62e	1582
-0x62f	1583
-0x630	1584
-0x631	1585
-0x632	1586
-0x698	1688
-0x633	1587
-0x634	1588
-0x635	1589
-0x636	1590
-0x637	1591
-0x638	1592
-0x639	1593
-0x63a	1594
-0x641	1601
-0x642	1602
-0x6a9	1705
-0x6af	1711
-0x644	1604
-0x645	1605
-0x646	1606
-0x648	1608
-0x647	1607
-0x6cc	1740
->>>
+
+```diff
+  line 1
+- line 2
+  line 3
 ```
 As you can see, using Mac's "Persian Standard" Keyboard, when I iterate over Farsi alphabet in order, I get out-of-order Unicode values. So, what's going on?
 
