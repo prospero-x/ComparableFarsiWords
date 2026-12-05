@@ -1,8 +1,8 @@
 from src import ComparableFarsiWord
-import unittest2
+import unittest
 
 
-class TestComparableFarsiWord(unittest2.TestCase):
+class TestComparableFarsiWord(unittest.TestCase):
 
 	def test_first_string_empty(self):
 		word1 = ComparableFarsiWord("")
